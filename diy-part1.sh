@@ -25,6 +25,7 @@ git clone https://github.com/naoki66/OpenWrt_ONU_CONFIG.git package/OpenWrt_ONU_
 #添加luci-theme-aurora
 git clone https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
 git clone https://github.com/eamonxg/luci-app-aurora-config.git package/luci-app-aurora-config
+git clone https://github.com/LazuliKao/luci-theme-fluent.git package/luci-theme-fluent
 
 #添加luci-app-airoha-npu
 git clone https://github.com/luanmuc/luci-app-airoha-npu.git package/luci-app-airoha-npu
