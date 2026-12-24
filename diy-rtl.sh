@@ -17,7 +17,8 @@
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
+echo 'src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys' >>feeds.conf.default
 
 # Add luci-theme-vantage
-git clone https://github.com/anothaDev/luci-theme-vantage package/luci-theme-vantage
-
+#git clone https://github.com/anothaDev/luci-theme-vantage package/luci-theme-vantage
+git clone https://github.com/LazuliKao/luci-theme-fluent package/luci-theme-fluent
