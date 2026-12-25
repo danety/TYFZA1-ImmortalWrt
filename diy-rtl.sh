@@ -21,4 +21,3 @@ echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package'
 
 # Add luci-theme-vantage
 #git clone https://github.com/anothaDev/luci-theme-vantage package/luci-theme-vantage
-git clone https://github.com/LazuliKao/luci-theme-fluent package/luci-theme-fluent
