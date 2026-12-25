@@ -15,7 +15,6 @@
 
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
-echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 
 #注释pon_userspace的feeds，并拉取onu源码
