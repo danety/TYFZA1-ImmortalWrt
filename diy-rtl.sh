@@ -20,5 +20,5 @@
 echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;package' >>feeds.conf.default
 
 # Add luci-theme-vantage
-#git clone https://github.com/anothaDev/luci-theme-vantage package/luci-theme-vantage
-#git clone https://github.com/Kuron88/luci-app-xupnpd package/extra/luci-app-xupnpd
+#git clone https://github.com/anothaDev/luci-theme-vantage.git package/luci-theme-vantage
+#git clone https://github.com/Kuron88/luci-app-xupnpd.git package/extra/luci-app-xupnpd
