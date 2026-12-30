@@ -73,7 +73,7 @@ jobs:
     - name: 拉取外部插件包（XUPnPD 界面）
       run: |
         set -euo pipefail
-        cd zwrt
+        cd openwrt
         mkdir -p package/extra
         # packages.extra.conf 格式: 标识|URL|ref|目标路径|仓库内包目录|排除文件(可选,逗号分隔相对路径)
         while IFS='|' read -r name url ref dest subdir excludes; do
