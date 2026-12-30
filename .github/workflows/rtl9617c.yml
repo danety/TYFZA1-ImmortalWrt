@@ -70,54 +70,7 @@ jobs:
         git clone $REPO_URL -b $REPO_BRANCH openwrt
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
         
-    - name: 拉取外部插件包（XUPnPD 界面）
-      run: |
-        set -euo pipefail
-        cd openwrt
-        mkdir -p package/extra
-        # packages.extra.conf 格式: 标识|URL|ref|目标路径|仓库内包目录|排除文件(可选,逗号分隔相对路径)
-        while IFS='|' read -r name url ref dest subdir excludes; do
-          [ -z "${name:-}" ] && continue
-          case "$name" in \#*) continue;; esac
-          echo "::group::拉取外部包 ${name} @ ${ref}"
-          rm -rf "/tmp/ext-${name}"
-          git clone --depth 1 --branch "${ref}" "$url" "/tmp/ext-${name}" || {
-            echo "::error::外部包 ${name} clone 失败（ref=${ref}）"; exit 1;
-          }
-          mkdir -p "$dest"
-          if [ "$subdir" = "." ]; then
-            SRC="/tmp/ext-${name}"
-          else
-            SRC="/tmp/ext-${name}/${subdir}"
-          fi
-          # 复制仓库内每个含 Makefile 的子目录包
-          found=0
-          for d in "$SRC"/*/; do
-            [ -f "${d}Makefile" ] || continue
-            cp -a "$d" "$dest/"
-            found=$((found+1))
-          done
-          # 支持"仓库根目录即单个包"：根目录有 Makefile 时整体复制为一个包目录
-          if [ -f "$SRC/Makefile" ]; then
-            mkdir -p "$dest/${name}"
-            cp -a "$SRC"/. "$dest/${name}"/
-            rm -rf "$dest/${name}/.git"
-            found=$((found+1))
-          fi
-          [ "$found" -gt 0 ] || { echo "::error::${name} 未找到任何包目录"; exit 1; }
-          # 删除排除文件（例如与主包重名、会冲突的 init 脚本）
-          if [ -n "${excludes:-}" ]; then
-            IFS=',' read -ra EXCL <<< "$excludes"
-            for rel in "${EXCL[@]}"; do
-              [ -z "$rel" ] && continue
-              rm -f "$dest/${name}/${rel}"
-              echo "已排除 ${name}/${rel}"
-            done
-          fi
-          echo "已复制 ${found} 个包到 ${dest}"
-          echo "::endgroup::"
-        done < ../cfg/packages.extra.conf
- 
+
     - name: Load custom feeds
       run: |
         [ -e $FEEDS_CONF ] && mv $FEEDS_CONF openwrt/feeds.conf.default
